@@ -6,7 +6,7 @@ posthog.init('<ph_project_token>', {
 });
 ```
 
-```ios_swift        
+```ios_swift
 let config = PostHogConfig(projectToken: "<ph_project_token>", host: "<ph_client_api_host>")
 config.optOut = true
 PostHogSDK.shared.setup(config)
@@ -23,7 +23,7 @@ PostHogAndroid.setup(this, config)
 
 ```react-native
 <PostHogProvider
-    apiKey="<ph_project_token>"
+    projectToken="<ph_project_token>"
     options={{
         host: '<ph_client_api_host>',
         defaultOptIn: false,
@@ -33,4 +33,4 @@ PostHogAndroid.setup(this, config)
 </PostHogProvider>
 ```
 
-</MultiLanguage> 
+</MultiLanguage>
