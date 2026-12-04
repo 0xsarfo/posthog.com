@@ -1,6 +1,6 @@
-import SettingProperties from "./setting-properties-text.mdx" 
-import NamingTip from "./naming-tip.mdx" 
-import Intro from "./intro.mdx" 
+import SettingProperties from "./setting-properties-text.mdx";
+import NamingTip from "./naming-tip.mdx";
+import Intro from "./intro.mdx";
 
 <Intro />
 
@@ -36,7 +36,7 @@ import { NavigationContainer } from '@react-navigation/native'
 export function App() {
     return (
         <NavigationContainer>
-            <PostHogProvider apiKey="<ph_project_token>" autocapture>
+            <PostHogProvider projectToken="<ph_project_token>" autocapture>
                 {/* Rest of app */}
             </PostHogProvider>
         </NavigationContainer>
@@ -56,7 +56,7 @@ import { NavigationContainer } from '@react-navigation/native'
 export function App() {
     return (
         <NavigationContainer>
-            <PostHogProvider apiKey="<ph_project_token>" autocapture={{
+            <PostHogProvider projectToken="<ph_project_token>" autocapture={{
               captureScreens: false, // Screen events are handled differently for v7 and higher
               captureTouches: true,
             }}>
@@ -99,7 +99,7 @@ export const SharedPostHogProvider = (props: any) => {
 };
 ```
 
-Then, every screen needs to be wrapped with this provider if you want to capture touches or use the `usePostHog()` hook 
+Then, every screen needs to be wrapped with this provider if you want to capture touches or use the `usePostHog()` hook
 
 ```react-native
 export const MyScreen = () => {
@@ -143,8 +143,8 @@ posthog.screen(pathname, params)
 If you prefer not to use autocapture, you can manually capture screen views by calling `posthog.screen()`. This function requires a `name`. You may also pass in an optional `properties` object.
 
 ```javascript
-posthog.screen('dashboard', {
-    background: 'blue',
-    hero: 'superhog',
-})
+posthog.screen("dashboard", {
+  background: "blue",
+  hero: "superhog",
+});
 ```
