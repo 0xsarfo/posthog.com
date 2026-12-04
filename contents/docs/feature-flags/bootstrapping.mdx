@@ -3,9 +3,9 @@ title: Bootstrap Feature Flags
 sidebar: Docs
 showTitle: true
 availability:
-    free: full
-    selfServe: full
-    enterprise: full
+  free: full
+  selfServe: full
+  enterprise: full
 ---
 
 Bootstrapping Feature Flags makes precomputed flag values available as soon as a client-side PostHog SDK initializes. This prevents flicker and enables startup logic, such as redirects, to use flags before the SDK finishes its first `/flags` request.
@@ -35,7 +35,7 @@ posthog.init('<ph_project_token>', {
 
 ```react-native
 <PostHogProvider
-    apiKey="<ph_project_token>"
+    projectToken="<ph_project_token>"
     options={{
         host: '<ph_client_api_host>',
         bootstrap: {
@@ -167,7 +167,7 @@ Use overrides when you need to replace flag values after initialization or keep 
 <MultiLanguage selector="tabs">
 
 ```node
-posthog.overrideFeatureFlags({ 'new-checkout': true })
+posthog.overrideFeatureFlags({ "new-checkout": true });
 ```
 
 ```js-web
