@@ -6,18 +6,19 @@ There are two ways to implement feature flags in React Native:
 ### Method 1: Using hooks
 
 #### Example 1: Boolean feature flags
+
 ```react-native
-import { useFeatureFlag } from 'posthog-react-native'
+import { useFeatureFlagEnabled } from 'posthog-react-native'
 
 const MyComponent = () => {
-    const booleanFlag = useFeatureFlag('key-for-your-boolean-flag')
+    const booleanFlag = useFeatureFlagEnabled('key-for-your-boolean-flag')
 
     if (booleanFlag === undefined) {
         // the response is undefined if the flags are being loaded
         return null
     }
 
-    // Optional use the 'useFeatureFlagWithPayload' hook for fetching the feature flag payload
+    // Optional: use useFeatureFlagResult('<flag-key>') and read result?.payload for the payload (undefined until flags load)
 
     return booleanFlag ? <Text>Testing feature 😄</Text> : <Text>Not Testing feature 😢</Text>
 }
@@ -26,10 +27,10 @@ const MyComponent = () => {
 #### Example 2: Multivariate feature flags
 
 ```react-native
-import { useFeatureFlag } from 'posthog-react-native'
+import { useFeatureFlagVariantKey } from 'posthog-react-native'
 
 const MyComponent = () => {
-    const multiVariantFeature = useFeatureFlag('key-for-your-multivariate-flag')
+    const multiVariantFeature = useFeatureFlagVariantKey('key-for-your-multivariate-flag')
 
     if (multiVariantFeature === undefined) {
         // the response is undefined if the flags are being loaded
@@ -38,7 +39,7 @@ const MyComponent = () => {
       // Do something
     }
 
-    // Optional use the 'useFeatureFlagWithPayload' hook for fetching the feature flag payload
+    // Optional: use useFeatureFlagResult('<flag-key>') and read result?.payload for the payload (undefined until flags load)
 
     return <div/>
 }
@@ -130,7 +131,7 @@ You can configure the `featureFlagsRequestTimeoutMs` parameter when initializing
 
 ```react-native
 export const posthog = new PostHog('<ph_project_token>', {
-  // usually 'https://us.i.posthog.com' or 'https://eu.i.posthog.com'  
+  // usually 'https://us.i.posthog.com' or 'https://eu.i.posthog.com'
   host: '<ph_client_api_host>',
   featureFlagsRequestTimeoutMs: 10000 // Time in milliseconds. Default is 10000 (10 seconds).
 })
@@ -169,8 +170,6 @@ try {
 }
 ```
 
-
-
 ### Overriding server properties
 
 Sometimes, you might want to evaluate feature flags using properties that haven't been ingested yet, or were set incorrectly earlier. You can do so by setting properties the flag depends on with these calls:
@@ -202,6 +201,7 @@ posthog.setGroupPropertiesForFlags({'company': {'property1': 'value', property2:
 // reset properties for all groups:
 posthog.resetGroupPropertiesForFlags()
 ```
+
 > **Note:** You don't need to add the group names here, since these properties are automatically attached to the current group (set via `posthog.group()`). When you change the group, these properties are reset.
 
 **Automatic overrides**
