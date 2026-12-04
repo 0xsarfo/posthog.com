@@ -3,9 +3,9 @@ title: Bootstrapping PostHog SDKs
 sidebar: Docs
 showTitle: true
 availability:
-    free: full
-    selfServe: full
-    enterprise: full
+  free: full
+  selfServe: full
+  enterprise: full
 ---
 
 Bootstrapping seeds a PostHog SDK with data your app already knows when the SDK initializes. This makes identity, session, or feature flag state available before the SDK finishes its first network request.
@@ -21,12 +21,12 @@ Pass known state in the SDK's `bootstrap` configuration before initialization:
 3. The SDK applies the state immediately.
 4. The SDK persists or replaces each value according to its lifecycle.
 
-| Value | Purpose | What happens next |
-| --- | --- | --- |
-| Distinct ID | Start the SDK with a known anonymous or identified identity | The SDK applies or reconciles the ID according to the platform's persistence rules |
-| Identified state | Tell the SDK whether the distinct ID belongs to an identified person | The SDK treats the ID as anonymous or identified and merges identities when required |
-| Session ID | Continue the same session across PostHog initializations | The JavaScript web SDK uses it as the active session ID |
-| Feature Flags and payloads | Make server-evaluated flags available immediately | The next complete `/flags` response replaces the bootstrapped values |
+| Value                      | Purpose                                                              | What happens next                                                                    |
+| -------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Distinct ID                | Start the SDK with a known anonymous or identified identity          | The SDK applies or reconciles the ID according to the platform's persistence rules   |
+| Identified state           | Tell the SDK whether the distinct ID belongs to an identified person | The SDK treats the ID as anonymous or identified and merges identities when required |
+| Session ID                 | Continue the same session across PostHog initializations             | The JavaScript web SDK uses it as the active session ID                              |
+| Feature Flags and payloads | Make server-evaluated flags available immediately                    | The next complete `/flags` response replaces the bootstrapped values                 |
 
 The JavaScript web SDK uses `distinctID`, `isIdentifiedID`, and `sessionID`. React Native, iOS, Android, and Flutter use `distinctId` and `isIdentifiedId`. Only the JavaScript web SDK supports bootstrapping a session ID.
 
@@ -51,7 +51,7 @@ posthog.init('<ph_project_token>', {
 
 ```react-native
 <PostHogProvider
-    apiKey="<ph_project_token>"
+    projectToken="<ph_project_token>"
     options={{
         host: '<ph_client_api_host>',
         bootstrap: {
@@ -135,7 +135,7 @@ The iOS, Android, and Flutter SDKs bootstrap through `PostHogBootstrapConfig` an
 
 > **React Native** uses a `bootstrap` option like the JavaScript web SDK instead of `PostHogBootstrapConfig`. Bootstrapped identity doesn't overwrite persisted identity. When both bootstrapped and persisted flags exist, persisted values take precedence.
 
-import MobileBootstrapBehavior from "./_snippets/mobile-bootstrap-behavior.mdx"
+import MobileBootstrapBehavior from "./_snippets/mobile-bootstrap-behavior.mdx";
 
 <MobileBootstrapBehavior />
 
