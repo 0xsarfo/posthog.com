@@ -2,7 +2,7 @@
 title: Capturing large AI events
 ---
 
-import CalloutBox from 'components/Docs/CalloutBox'
+import CalloutBox from "components/Docs/CalloutBox";
 
 <CalloutBox icon="IconFlask" title="Public beta" type="fyi">
 
@@ -31,13 +31,10 @@ posthog = Posthog(
 ```
 
 ```ts
-const posthog = new PostHog(
-  '<ph_project_api_key>',
-  {
-    host: '<ph_client_api_host>',
-    enableFullAiCapture: true
-  }
-)
+const posthog = new PostHog("<ph_project_api_key>", {
+  host: "<ph_client_api_host>",
+  enableFullAiCapture: true,
+});
 ```
 
 </MultiLanguage>
@@ -46,7 +43,7 @@ With the flag on, nothing is truncated or redacted. On posthog-python 8.0.0+ and
 
 ## Calling capture_ai directly
 
-If you build AI events yourself instead of using the integrations, call `capture_ai` (Python) or `captureAi` (Node) instead of `capture`. It takes the same arguments as `capture` and returns the captured event's UUID. The other capture v1 SDKs have an AI capture method too: `EnqueueAI` in Go and `capture_ai` in Rust. Your SDK's [migration guide](/docs/libraries#sdk-versions-and-capture-v1) lists its AI settings.
+If you build AI events yourself instead of using the integrations, call `capture_ai` (Python) or `captureAi` (Node) instead of `capture`. It takes the same arguments as `capture` and returns the captured event's UUID. The other capture v1 SDKs have an AI capture method too: `EnqueueAI` in Go and `capture_ai` in Rust. In React Native, posthog-react-native 5.0+ provides `posthog.captureAi(event, properties)`, which returns the event's UUID, or `undefined` if the event wasn't queued (for example, the user opted out). Your SDK's [migration guide](/docs/libraries#sdk-versions-and-capture-v1) lists its AI settings.
 
 <CalloutBox icon="IconWarning" title="Plain capture drops large events in Python" type="caution">
 
@@ -74,19 +71,30 @@ uuid = posthog.capture_ai(
 ```
 
 ```ts
-import { PostHog } from 'posthog-node'
+import { PostHog } from "posthog-node";
 
-const posthog = new PostHog('<ph_project_api_key>', { host: '<ph_client_api_host>' })
+const posthog = new PostHog("<ph_project_api_key>", { host: "<ph_client_api_host>" });
 
 const uuid = posthog.captureAi({
-  distinctId: 'user_123',
-  event: '$ai_generation',
+  distinctId: "user_123",
+  event: "$ai_generation",
   properties: {
     $ai_trace_id: traceId,
-    $ai_model: 'gpt-5',
+    $ai_model: "gpt-5",
     $ai_input: messages,
     $ai_output_choices: choices,
   },
+});
+```
+
+```react-native
+const eventId = posthog.captureAi('$ai_generation', {
+    $ai_trace_id: 'trace_id_here',
+    $ai_model: 'gpt-5-mini',
+    $ai_provider: 'openai',
+    $ai_input_tokens: 10,
+    $ai_output_tokens: 20,
+    $ai_latency: 1.5,
 })
 ```
 
@@ -97,7 +105,7 @@ Send content as your provider produced it, including base64 and data URIs – th
 In serverless and other short-lived environments, use the awaitable variant in Node so the event is delivered before the runtime exits:
 
 ```ts
-await posthog.captureAiImmediate({ distinctId: 'user_123', event: '$ai_generation', properties })
+await posthog.captureAiImmediate({ distinctId: "user_123", event: "$ai_generation", properties });
 ```
 
 In Python, call `posthog.flush()` before exit (or enable `sync_mode`), just like with `capture`.
